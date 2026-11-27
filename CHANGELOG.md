@@ -1,5 +1,12 @@
 ## 0.1.0 (Unreleased)
 
+DEPRECATIONS:
+
+- **`vpsie_server`, `vpsie_servers`:** `initial_password` is deprecated. The VPSie API no longer returns it on server
+  read and list calls, so it is empty except where a create response still carries it. A read that returns no value
+  now keeps the value already in the state instead of clearing it. In the `vpsie_servers` data source the attribute
+  is also marked sensitive. It will be removed in a future release.
+
 FEATURES:
 
 - **New Resource:** `vpsie_protect_policy` (Backup and Protect policy: tier, RPO, retention, immutability, consistency, boot checks, RTO target; edits carry the policy version; import by identifier)

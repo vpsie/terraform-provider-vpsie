@@ -172,7 +172,9 @@ func (s *serverDataSource) Schema(_ context.Context, _ datasource.SchemaRequest,
 							Optional: true,
 						},
 						"initial_password": schema.StringAttribute{
-							Computed: true,
+							Computed:           true,
+							Sensitive:          true,
+							DeprecationMessage: initialPasswordDeprecation,
 						},
 						"notes": schema.StringAttribute{
 							Computed: true,
