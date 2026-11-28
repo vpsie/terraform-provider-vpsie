@@ -27,7 +27,7 @@ var (
 // initialPasswordDeprecation is shown by Terraform when a configuration reads initial_password.
 const initialPasswordDeprecation = "The VPSie API no longer returns initial_password on server read and list calls, " +
 	"so it is empty except where a create response still carries it. Use the password from the creation email, " +
-	"set a password or SSH key at creation, or reveal it from the VPSie admin portal. The attribute will be removed in a future release."
+	"or set a password or SSH key at creation. The attribute will be removed in a future release."
 
 type serverResource struct {
 	client *govpsie.Client
