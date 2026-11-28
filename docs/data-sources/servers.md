@@ -63,7 +63,7 @@ Read-Only:
 - `id` (Number)
 - `identifier` (String)
 - `in_pcs` (Number)
-- `initial_password` (String)
+- `initial_password` (String, Sensitive, Deprecated) The API no longer returns the initial password on list calls, so this is always empty. Will be removed in a future release.
 - `is_active` (Number)
 - `is_autobackup` (Number)
 - `is_bucket_available` (Number)

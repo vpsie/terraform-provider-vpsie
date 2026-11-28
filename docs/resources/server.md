@@ -79,7 +79,7 @@ resource "vpsie_server" "example" {
 - `id` (Number) The ID of this resource.
 - `identifier` (String)
 - `in_pcs` (Number)
-- `initial_password` (String, Sensitive)
+- `initial_password` (String, Sensitive, Deprecated) The API no longer returns the initial password on read or list calls, so it is empty except where the create response carries it. Use the password from the creation email, or set a password or SSH key at creation. Will be removed in a future release.
 - `is_active` (Number)
 - `is_autobackup` (Number)
 - `is_bucket_available` (Number)

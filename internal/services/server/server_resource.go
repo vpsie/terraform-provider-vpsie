@@ -24,6 +24,11 @@ var (
 	_ resource.ResourceWithImportState = &serverResource{}
 )
 
+// initialPasswordDeprecation is shown by Terraform when a configuration reads initial_password.
+const initialPasswordDeprecation = "The VPSie API no longer returns initial_password on server read and list calls, " +
+	"so it is empty except where a create response still carries it. Use the password from the creation email, " +
+	"or set a password or SSH key at creation. The attribute will be removed in a future release."
+
 type serverResource struct {
 	client *govpsie.Client
 }
@@ -328,8 +333,9 @@ func (s *serverResource) Schema(ctx context.Context, _ resource.SchemaRequest, r
 				Optional: true,
 			},
 			"initial_password": schema.StringAttribute{
-				Computed:  true,
-				Sensitive: true,
+				Computed:           true,
+				Sensitive:          true,
+				DeprecationMessage: initialPasswordDeprecation,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
@@ -857,7 +863,9 @@ func (s *serverResource) Read(ctx context.Context, req resource.ReadRequest, res
 	state.Ssd = types.Int64Value(server.Ssd)
 	state.Traffic = types.Int64Value(server.Traffic)
 	state.AddedIpAddresses = types.StringPointerValue(server.AddedIpAddresses)
-	state.InitialPassword = types.StringValue(server.InitialPassword)
+	if server.InitialPassword != "" {
+		state.InitialPassword = types.StringValue(server.InitialPassword)
+	}
 	state.Notes = types.StringPointerValue(server.Notes)
 	state.CreatedOn = types.StringValue(server.CreatedOn)
 	state.LastUpdated = types.StringValue(server.LastUpdated)
